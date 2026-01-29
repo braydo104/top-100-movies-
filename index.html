@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Top 100 Movies</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="header__inner">
+        <div>
+          <h1 class="title">Top 100 Movies</h1>
+          <p class="subtitle">Updated <span id="today"></span> • Posters + descriptions • Powered by TMDB</p>
+        </div>
+        <div class="toolbar">
+          <input id="search" class="input" type="search" placeholder="Search title…" autocomplete="off" />
+        </div>
+      </div>
+    </header>
+
+    <main class="main">
+      <section class="panel" id="authPanel">
+        <h2 class="panel__title">Connect to TMDB</h2>
+        <p class="panel__hint">
+          To show real movie data, this app needs a free TMDB API credential.
+          Your key stays in your browser (localStorage).
+        </p>
+        <div class="auth">
+          <label class="label">
+            List
+            <select id="listType" class="select">
+              <option value="top_rated">Top Rated (all time)</option>
+              <option value="now_playing">In Theaters (now playing)</option>
+            </select>
+          </label>
+
+          <label class="label">
+            Region (affects what is “in theaters”)
+            <input id="region" class="input" type="text" inputmode="latin" maxlength="2" placeholder="US" />
+          </label>
+
+          <label class="label">
+            Credential type
+            <select id="credType" class="select">
+              <option value="v4">Read Access Token (v4) — recommended</option>
+              <option value="v3">API Key (v3)</option>
+            </select>
+          </label>
+
+          <label class="label">
+            Key / Token
+            <input id="apiKey" class="input" type="password" placeholder="Paste your TMDB token/key…" />
+          </label>
+
+          <div class="auth__actions">
+            <button id="loadBtn" class="button" type="button">Load Top 100</button>
+            <button id="clearBtn" class="button button--ghost" type="button">Clear saved key</button>
+          </div>
+
+          <p class="panel__hint">
+            Tip: URL params also work: <code>?token=...</code> (v4) or <code>?key=...</code> (v3), plus
+            <code>&amp;region=US</code> and <code>&amp;list=top_rated</code>.
+          </p>
+        </div>
+      </section>
+
+      <section class="status" id="status" aria-live="polite"></section>
+
+      <section class="grid" id="movies"></section>
+
+      <footer class="footer">
+        <p>
+          Data source: <a href="https://www.themoviedb.org/" target="_blank" rel="noreferrer">The Movie Database (TMDB)</a>.
+          This product uses the TMDB API but is not endorsed or certified by TMDB.
+        </p>
+      </footer>
+    </main>
+
+    <script src="./app.js" defer></script>
+  </body>
+</html>
